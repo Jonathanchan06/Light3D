@@ -1,6 +1,8 @@
 #include <stdio.h>
 
+#include "camera.h"
 #include "image.h"
+#include "render.h"
 
 int main(int argc, char **argv)
 {
@@ -14,14 +16,8 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    /* Gradient: red increases left to right, green increases top to bottom. */
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            double r = (double)x / (width - 1);
-            double g = (double)y / (height - 1);
-            image_set_pixel(&img, x, y, r, g, 0.25);
-        }
-    }
+    Camera cam = camera_make(width, height);
+    render(&cam, &img);
 
     FILE *f = fopen(path, "w");
     if (f == NULL) {

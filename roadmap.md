@@ -22,12 +22,11 @@ Follows the ideas in *Ray Tracing in One Weekend* (free online), written in C.
 - [x] `Vec3` with add, subtract, scale, dot, cross, length, normalize
 - [x] Unit tests for each `Vec3` function
 - [x] `Ray` with origin, direction and `ray_at(r, t)`
-- [ ] Simple camera that shoots one ray per pixel; draw a sky gradient based on ray direction
+- [x] Simple camera that shoots one ray per pixel; draw a sky gradient based on ray direction
 **Done when:** tests pass and the sky gradient comes from actual rays.
 
-> **Left off here (2026-11-23):** next is the camera (`camera.h/.c`) and sky color (`render.h/.c`).
-> Open question to start with: what can the `Camera` struct compute once and store, so the
-> per-pixel ray function does less work? Notes: `docs/vec3.md`.
+> **Left off here (2026-12-03):** Step 1 done. Next is Step 2, ray-sphere intersection
+> (`sphere.h/.c`); start with the math in skills.md "Ray-sphere intersection".
 
 ### Step 2: Spheres
 - [ ] Ray–sphere intersection returning a `HitRecord` (t, point, normal, front_face)
